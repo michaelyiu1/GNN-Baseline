@@ -1,0 +1,7 @@
+torch==2.5.1
+torchvision
+torchaudio
+torch-geometric==2.6.1
+wandb
+scikit-learn
+scikit-survival

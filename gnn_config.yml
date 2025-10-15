@@ -1,0 +1,64 @@
+General:
+    MODEL_NAME: GAT_MIL
+    seed: 2024
+    num_classes: 4
+    num_epochs: 4
+    device: 0
+    num_workers: 4
+    best_model_metric: macro_auc
+    earlystop: 
+        use: False
+        patience: 5
+        metric: macro_auc
+
+Dataset:
+    DATASET_NAME: CAMELYON_PLUS_4CLASS
+    dataset_csv_path: "/content/drive/MyDrive/565-project/data/labels/Camelyon_labels_SPLIT.csv"
+    dataset_root_dir: "/content/drive/MyDrive/565-project/data/uni_features"
+
+Logs:
+    log_root_dir: "/content/drive/MyDrive/565-project/results"
+
+Model:
+    type: gat
+    in_dim: 1024           # UNI embedding dimension
+    gcn_dims: [128]        # GAT hidden dimensions
+    fc_dims: [32, 16]      # Fully connected layers after GAT
+    n_heads: 2             # Number of attention heads
+    gcn_drop: 0.2
+    dropout: 0.1
+    act: relu
+    pool_aggregation: mean
+    num_classes: 4         # Ensure classifier outputs 4 logits
+    drop0: 0.4
+    drop1: 0.2
+    gcn_activation: relu
+    fc_activation: relu
+    pool_aggregation: mean
+
+Optimizer:
+    which: adam
+    adam_config:
+        lr: 0.003
+        weight_decay: 0.001
+    adamw_config:
+        lr: 0.003
+        weight_decay: 0.001
+
+Criterion:
+    type: ce               # CrossEntropy for multi-class
+
+Scheduler:
+    warmup: 2
+    which: step
+    step_config:
+        step_size: 30
+        gamma: 0.9
+    multi_step_config:
+        milestones: [20,30,40]
+        gamma: 0.9
+    exponential_config:
+        gamma: 0.9
+    cosine_config:
+        T_max: 10
+        eta_min: 0.0001
